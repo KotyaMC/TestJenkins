@@ -1,6 +1,6 @@
 plugins {
     id 'java',
-    jacoco
+    id 'jacoco'
 }
 
 repositories {
@@ -15,6 +15,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
 }
 
 tasks.withType(JavaCompile) {
